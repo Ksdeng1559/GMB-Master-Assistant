@@ -1,0 +1,19 @@
+{
+  "name": "Example Plumbing (fictional)",
+  "business_model": "service_area",
+  "primary_category": "Plumber",
+  "phone": "604-555-0100",
+  "website": "https://example.com",
+  "hours": {
+    "Monday": "09:00-17:00"
+  },
+  "description": "",
+  "services": [
+    "Leak repair"
+  ],
+  "photo_count": 0,
+  "service_areas": [
+    "Burnaby"
+  ],
+  "public_address": null
+}

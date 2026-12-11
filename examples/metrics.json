@@ -1,0 +1,15 @@
+{
+  "days_per_period": 28,
+  "current": {
+    "website_clicks": 22,
+    "call_clicks": 12,
+    "direction_requests": null,
+    "qualified_enquiries": 3
+  },
+  "previous": {
+    "website_clicks": 20,
+    "call_clicks": 10,
+    "direction_requests": null,
+    "qualified_enquiries": 0
+  }
+}
