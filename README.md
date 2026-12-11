@@ -31,3 +31,6 @@ Official references:
 - https://support.google.com/business/answer/3038177
 
 See docs/DATA.md for normalized input and scoring limitations.
+
+## Three-score audit
+Run `python -m gbp three-score input.json` for separate GBP completeness, website health and sales opportunity scores with evidence coverage. See [the input contract](docs/THREE_SCORE.md).
