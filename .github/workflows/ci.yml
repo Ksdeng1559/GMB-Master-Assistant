@@ -18,3 +18,4 @@ jobs:
       - run: python -m gbp metrics examples/metrics.json
       - run: python -m gbp competitors examples/competitors.json
       - run: python -m gbp visibility examples/visibility.json
+      - run: python -m gbp clusters examples/clusters.json
