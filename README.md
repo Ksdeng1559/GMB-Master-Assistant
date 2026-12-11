@@ -1,4 +1,4 @@
-# GMB Master Assistant v1.0
+# GMB Master Assistant v2.0
 
 Offline Google Business Profile (GBP) audit and action-planning CLI for managed local SEO. This is an independent tool, not affiliated with Google.
 
@@ -16,6 +16,16 @@ Inputs are owner-supplied, authorized snapshots in the documented normalized for
 
 ## Hermes integration
 See AGENTS.md and docs/JTBD.md. Invoke the CLI on a validated, authorized local input; route findings to the client-specific review queue. Never commit real client records or credentials.
+
+## Boring Marketing integration
+Five vendored skills and references, with MIT notice, are described in [the integration guide](docs/BORING-INTEGRATION.md).
+
+```sh
+python -m gbp competitors examples/competitors.json
+python -m gbp visibility examples/visibility.json
+```
+
+These offline commands summarize owner-supplied observations; they do not capture live search results.
 
 ## Roadmap
 1. Validate offline CLI and onboarding.

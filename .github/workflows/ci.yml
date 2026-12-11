@@ -16,3 +16,5 @@ jobs:
       - run: python -m gbp audit examples/profile.json
       - run: python -m gbp plan examples/profile.json
       - run: python -m gbp metrics examples/metrics.json
+      - run: python -m gbp competitors examples/competitors.json
+      - run: python -m gbp visibility examples/visibility.json
