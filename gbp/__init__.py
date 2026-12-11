@@ -1,2 +1,2 @@
-"""Offline GBP audit toolkit."""
-__version__ = "1.0.0"
+"""Offline local and AI search intelligence toolkit."""
+__version__ = "3.0.0"

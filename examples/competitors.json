@@ -1,0 +1,39 @@
+{
+  "observations": [
+    {
+      "query": "plumber Burnaby",
+      "point": "Example point",
+      "date": "2026-12-01",
+      "device": "mobile",
+      "own": {
+        "review_count": 20,
+        "reviews_last_30_days": 2,
+        "reply_rate": 0.5,
+        "primary_category": "Plumber"
+      },
+      "top_three": [
+        {
+          "name": "Synthetic A",
+          "review_count": 40,
+          "reviews_last_30_days": 4,
+          "reply_rate": 0.8,
+          "primary_category": "Plumber"
+        },
+        {
+          "name": "Synthetic B",
+          "review_count": 60,
+          "reviews_last_30_days": 6,
+          "reply_rate": 0.9,
+          "primary_category": "Plumber"
+        },
+        {
+          "name": "Synthetic C",
+          "review_count": 80,
+          "reviews_last_30_days": 8,
+          "reply_rate": null,
+          "primary_category": "Plumber"
+        }
+      ]
+    }
+  ]
+}
