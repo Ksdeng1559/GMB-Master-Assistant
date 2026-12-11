@@ -1,0 +1,74 @@
+{
+  "embedding_model": "synthetic-demo-only",
+  "similarity_threshold": 0.85,
+  "queries": [
+    {
+      "query": "roof leak repair Burnaby",
+      "intent": "transactional",
+      "market": "Burnaby",
+      "embedding": [
+        1,
+        0,
+        0
+      ],
+      "serp_urls": [
+        "https://example.com/repair",
+        "https://example.org/roof"
+      ],
+      "scores": {
+        "commercial": 1,
+        "evidence": 1,
+        "competition": 0.5,
+        "demand": 0.5,
+        "aio": 0.5,
+        "local": 1
+      },
+      "evidence_ref": "synthetic-1"
+    },
+    {
+      "query": "fix leaking roof Burnaby",
+      "intent": "transactional",
+      "market": "Burnaby",
+      "embedding": [
+        0.99,
+        0.1,
+        0
+      ],
+      "serp_urls": [
+        "https://example.com/repair",
+        "https://example.org/roof"
+      ],
+      "scores": {
+        "commercial": 1,
+        "evidence": 1,
+        "competition": 0.5,
+        "demand": 0.5,
+        "aio": 0.5,
+        "local": 1
+      },
+      "evidence_ref": "synthetic-2"
+    },
+    {
+      "query": "roof leak repair cost Burnaby",
+      "intent": "commercial",
+      "market": "Burnaby",
+      "embedding": [
+        0.98,
+        0.2,
+        0
+      ],
+      "serp_urls": []
+    },
+    {
+      "query": "water leaking through ceiling",
+      "intent": "urgent",
+      "market": "Burnaby",
+      "embedding": [
+        0,
+        1,
+        0
+      ],
+      "serp_urls": []
+    }
+  ]
+}

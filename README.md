@@ -1,33 +1,60 @@
-# GMB Master Assistant v1.0
+# GMB Master Assistant v3.0
 
-Offline Google Business Profile (GBP) audit and action-planning CLI for managed local SEO. This is an independent tool, not affiliated with Google.
+Local SEO, semantic search and AI Overview intelligence for Hermes and KlickSmartAI. Independent software, not affiliated with Google. Offline-first, read-only analysis; no ranking or lead guarantees.
+
+## Architecture
+
+Treg / Search Console / owner evidence (planned external adapters) -> normalized JSON -> GBP audit + competitor analysis + semantic clusters + AI visibility -> Boring Marketing workflows -> human approval -> Website Factory / Postiz / Atomic CRM (external) -> OODA.
 
 ## Quick start
-Python 3.11+, no third-party dependencies.
+
+Python 3.11+, standard library only.
 
 ```sh
-python -m gbp audit examples/profile.json
-python -m gbp metrics examples/metrics.json
-python -m gbp plan examples/profile.json
+git clone https://github.com/Ksdeng1559/GMB-Master-Assistant.git
+cd GMB-Master-Assistant
+git checkout feature/boring-marketing-v2
 python -m unittest discover -s tests -v
+python -m gbp audit examples/profile.json
+python -m gbp plan examples/profile.json
+python -m gbp competitors examples/competitors.json
+python -m gbp clusters examples/clusters.json
+python -m gbp visibility examples/visibility.json
+python -m gbp metrics examples/metrics.json
 ```
 
-Inputs are owner-supplied, authorized snapshots in the documented normalized format, NOT raw Google API responses. Examples are synthetic. JSON output goes to stdout; errors go to stderr. No external API calls or profile writes are implemented. Audit score is an internal completeness heuristic, not a Google ranking score.
+All examples are synthetic. Commands consume local authorized normalized JSON, return JSON on stdout, and return exit 2 for invalid input. Keep real client records outside the public repository. No external requests or writes are made.
 
-## Hermes integration
-See AGENTS.md and docs/JTBD.md. Invoke the CLI on a validated, authorized local input; route findings to the client-specific review queue. Never commit real client records or credentials.
+## Implemented versus planned
 
-## Roadmap
-1. Validate offline CLI and onboarding.
-2. Obtain Google Business Profile API access and implement authorized OAuth and read-only adapters in the operator's own environment.
-3. Verify current Google policies, data retention, permissions and applicable privacy obligations.
-4. Introduce authenticated, specific human approval and scoped execution only if permitted. MCP wrapper must respect provider restrictions; never expose credentials or provide prohibited indirect access to Google APIs.
-5. Add CRM attribution and performance reporting.
+| Capability | Status |
+|---|---|
+| GBP audit and action plan | Offline implementation |
+| Competitor comparison | Offline implementation |
+| Semantic clustering | Offline cosine similarity, intent/market gates and optional SERP overlap |
+| Opportunity scoring | Offline supplied evidence-linked judgments, incomplete scores null |
+| AI visibility | Offline observed-answer aggregation; proxies excluded |
+| Performance reporting | Offline comparison |
+| Boring Marketing skills | Five vendored instruction sets and references |
+| Treg / GBP OAuth / GSC / Ollama | Planned external adapters; not connected |
+| Automated page mapping, content publication, CRM, MCP | Planned, not implemented |
+
+## Semantic search workflow
+
+Collect customer questions, group by meaning and intent, validate operational capability and map to existing pages before creating new ones. Generate embeddings externally with one model/version (e.g. Ollama nomic-embed-text). Provide vectors and optional SERP URLs to the clusters command. The algorithm is deterministic greedy complete-link clustering. The score is an internal priority heuristic, not a Google ranking score. Publication requires human review.
+
+Weights: commercial 25, evidence 20, competition 15, demand 15, AIO opportunity 15, local relevance 10. Missing dimensions yield no score. See [semantic contracts](docs/SEMANTIC-CLUSTERS.md).
+
+## Hermes operation
+
+Read [AGENTS.md](AGENTS.md), [GBP JTBD](docs/JTBD.md), [data contract](docs/DATA.md), [semantic JTBD](docs/SEMANTIC-CLUSTERS.md), and [Boring Marketing integration](docs/BORING-INTEGRATION.md). Establish baseline, approve KPIs, execute jobs, measure outcomes, review OODA weekly.
+
+## Governance and licence
+
+No automated publishing, profile edits, fabricated reviews or addresses. Google API access and permitted provider use must be validated before integration. Vendored Boring Marketing material retains its [MIT licence](vendor/boring-marketing/LICENSE). Other repository code has no separately declared licence here.
 
 Official references:
 - https://developers.google.com/my-business/content/prereqs
 - https://developers.google.com/my-business/content/policies
-- https://developers.google.com/my-business/reference/businessinformation/rest
+- https://developers.google.com/search/docs/appearance/ai-features
 - https://support.google.com/business/answer/3038177
-
-See docs/DATA.md for normalized input and scoring limitations.

@@ -1,0 +1,44 @@
+{
+  "captures": [
+    {
+      "engine": "Example engine",
+      "query": "Example plumber Burnaby",
+      "location": "Burnaby",
+      "date": "2026-12-01",
+      "run_id": "1",
+      "state": "cited",
+      "kind": "direct",
+      "evidence_ref": "synthetic-fixture-0"
+    },
+    {
+      "engine": "Example engine",
+      "query": "Example plumber Burnaby",
+      "location": "Burnaby",
+      "date": "2026-12-01",
+      "run_id": "2",
+      "state": "mentioned",
+      "kind": "direct",
+      "evidence_ref": "synthetic-fixture-1"
+    },
+    {
+      "engine": "Example engine",
+      "query": "Example plumber Burnaby",
+      "location": "Burnaby",
+      "date": "2026-12-01",
+      "run_id": "3",
+      "state": "absent",
+      "kind": "direct",
+      "evidence_ref": "synthetic-fixture-2"
+    },
+    {
+      "engine": "Example engine",
+      "query": "Example plumber Burnaby",
+      "location": "Burnaby",
+      "date": "2026-12-01",
+      "run_id": "4",
+      "state": "not_observed",
+      "kind": "failed",
+      "evidence_ref": null
+    }
+  ]
+}
