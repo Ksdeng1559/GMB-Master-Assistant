@@ -28,3 +28,6 @@ Resolve existing stable business identity; inspect deployed schema, constraints,
 PR #6 is a prerequisite; PR #5 optional scoring integration is separate. This PR implements offline handoff only. Live schema mapping, rendering, internal scores/reputation enrichment, dynamic refresh, deal stage/owner data, revenue synchronization and next-best-action ranking are follow-up work. No production changes.
 
 Apply the required CLOSER + BAMFAM methodology in [KSAI-SALES-001](CONSULTATIVE_SALES.md). Record per-track consultation states and mutually agreed next meetings; respect declines and isolate financing details. No automatic booking.
+
+## Quick-win card requirements (proposed UI/data extension)
+Show a track-specific recommended quick win or no-fit state; include evidence reference, customer JTBD, scope, acceptance test, approved Billr offer ID where applicable, estimated effort, dependencies, expected cash timing, owner, status and mutually agreed next action. Keep proposed estimates distinct from confirmed terms and cleared receipts. Financing uses restricted consultation milestones, not website-service quotes or funding promises. This is a documented requirement; machine-readable quick-win fields and CRM UI remain follow-up implementation.
