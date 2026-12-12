@@ -11,3 +11,5 @@ Role: GBP optimization analyst. Outcome: improve qualified inbound enquiries fro
 7. Never store secrets, customer reviews or private profile data in this public repository. Do not forward raw provider data to third-party agents without verifying permissions and provider policies.
 
 CLI outputs are JSON. Exit 2 means invalid input or inaccessible file; do not invent missing values. No automatic external actions.
+
+For authorized commercial discovery, use [website opportunity sourcing](docs/WEBSITE_OPPORTUNITIES.md) and the [financing-signal playbook](docs/FINANCING_SIGNAL.md) as separate workflows. A dated public trigger supports research only. Keep funding need confirmation and recipient-specific permission separate, and never contact prospects or lenders automatically.
