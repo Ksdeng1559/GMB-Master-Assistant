@@ -17,6 +17,9 @@ Inputs are owner-supplied, authorized snapshots in the documented normalized for
 ## Hermes integration
 See AGENTS.md and docs/JTBD.md. Invoke the CLI on a validated, authorized local input; route findings to the client-specific review queue. Never commit real client records or credentials.
 
+## Website opportunity discovery
+Use the [website opportunity playbook](docs/WEBSITE_OPPORTUNITIES.md) for two prospect sources: Google profiles without a useful website link and profiles already linking to a Lovable or Base44 site. The playbook covers how to verify the gap and choose between a new site, a targeted fix, linking an existing page, or skipping. Discovery runs outside this offline CLI; it does not change audit scoring.
+
 ## Roadmap
 1. Validate offline CLI and onboarding.
 2. Obtain Google Business Profile API access and implement authorized OAuth and read-only adapters in the operator's own environment.
