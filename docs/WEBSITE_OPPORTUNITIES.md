@@ -26,3 +26,7 @@ A platform hostname does not establish who built the site, the quality of the si
 - **Skip:** A salon already sends customers from its profile to a usable booking calendar. Do not pitch replacement booking unless the owner identifies a problem.
 
 Use public evidence or authorized inputs only. Do not submit test inquiries, contact prospects, automate outreach, or commit real prospect records, reviews, credentials, or private tracker data to this repository.
+
+## Separate financing track
+
+If there is a dated and independently verified business trigger, use the [CommercialKonnect financing-signal playbook](FINANCING_SIGNAL.md). Keep financing discovery separate from website qualification; neither a website gap nor review count is a financing signal.
