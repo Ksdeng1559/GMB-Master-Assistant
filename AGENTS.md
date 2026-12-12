@@ -19,3 +19,6 @@ See [track-specific prospect presentations](docs/TRANSFORMATION_FACTORY.md). Run
 
 ## Sales intelligence battlecards
 See [KSAI-SIE-001](docs/SALES_BATTLECARD.md). Run `python -m gbp battlecard input.json` for an internal-only, versioned Microsite-CAS / Atomic CRM handoff. No live persistence or publication. Keep financing detail restricted and require authorized review before external action.
+
+## Consultative sales standard
+Apply [KSAI-SALES-001](docs/CONSULTATIVE_SALES.md) to battlecard-based sales preparation. Use verified observations, permission-based discovery, limited complimentary assessment and human-approved proposals. Never reuse unsupported legacy pitch claims or send outreach automatically.
