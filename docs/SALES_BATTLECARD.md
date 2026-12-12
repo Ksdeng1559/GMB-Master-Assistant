@@ -26,3 +26,5 @@ Resolve existing stable business identity; inspect deployed schema, constraints,
 6. Hermes daily queue tracks presentation-to-meeting, quote-to-paid, time to cash and preparation cost. Use existing sprint quota; no speculative build before paid work.
 
 PR #6 is a prerequisite; PR #5 optional scoring integration is separate. This PR implements offline handoff only. Live schema mapping, rendering, internal scores/reputation enrichment, dynamic refresh, deal stage/owner data, revenue synchronization and next-best-action ranking are follow-up work. No production changes.
+
+Apply the required CLOSER + BAMFAM methodology in [KSAI-SALES-001](CONSULTATIVE_SALES.md). Record per-track consultation states and mutually agreed next meetings; respect declines and isolate financing details. No automatic booking.
