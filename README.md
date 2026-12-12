@@ -39,3 +39,6 @@ See docs/DATA.md for normalized input and scoring limitations.
 
 ## Transformation Factory
 See [track-specific prospect presentations](docs/TRANSFORMATION_FACTORY.md). Run `python -m gbp transformation input.json` for internal review briefs only. Do not reuse legacy pitch claims without verification; finance requires independent trigger and owner-confirmed need, separate from digital audits. No automatic publishing or referrals.
+
+## Sales intelligence battlecards
+See [KSAI-SIE-001](docs/SALES_BATTLECARD.md). Run `python -m gbp battlecard input.json` for an internal-only, versioned Microsite-CAS / Atomic CRM handoff. No live persistence or publication. Keep financing detail restricted and require authorized review before external action.
