@@ -36,3 +36,6 @@ Official references:
 - https://support.google.com/business/answer/3038177
 
 See docs/DATA.md for normalized input and scoring limitations.
+
+## Transformation Factory
+See [track-specific prospect presentations](docs/TRANSFORMATION_FACTORY.md). Run `python -m gbp transformation input.json` for internal review briefs only. Do not reuse legacy pitch claims without verification; finance requires independent trigger and owner-confirmed need, separate from digital audits. No automatic publishing or referrals.
