@@ -24,3 +24,6 @@ See [KSAI-SIE-001](docs/SALES_BATTLECARD.md). Run `python -m gbp battlecard inpu
 Apply [KSAI-SALES-001](docs/CONSULTATIVE_SALES.md) to battlecard-based sales preparation. Use verified observations, permission-based discovery, limited complimentary assessment and human-approved proposals. Never reuse unsupported legacy pitch claims or send outreach automatically.
 
 Apply the required CLOSER + BAMFAM methodology in [KSAI-SALES-001](CONSULTATIVE_SALES.md) (see docs/CONSULTATIVE_SALES.md). Record per-track consultation states and mutually agreed next meetings; respect declines and isolate financing details. No automatic booking.
+
+## Quick-win-first execution
+For each qualified consultation, propose one bounded, evidence-led intervention or record no fit. Prefer existing approved offers and short time to cleared cash; validate margin, capacity, prerequisites and acceptance criteria. Use CLOSER and BAMFAM without pressure. Keep financing suitability and permissions separate. No unapproved quotes, contact, booking or production. See docs/CONSULTATIVE_SALES.md.
