@@ -6,17 +6,20 @@ from .audit import audit, plan
 from .metrics import compare
 from .opportunities import detect_opportunities
 from .pitch import generate_pitch
+from .local_leads import score_local_leads
 
 
 def main():
     parser = argparse.ArgumentParser(description="Offline GBP assistant; no live writes")
-    parser.add_argument("command", choices=["audit", "plan", "metrics", "opportunities", "pitch"])
+    parser.add_argument("command", choices=["audit", "plan", "metrics", "opportunities", "pitch", "local-leads"])
     parser.add_argument("input", type=Path)
     parser.add_argument("--hiring-notes", default="", help="Free-text hiring signals from Job Bank / Indeed (manual)")
     args = parser.parse_args()
     try:
         data = json.loads(args.input.read_text(encoding="utf-8"))
-        if args.command in ("opportunities", "pitch"):
+        if args.command == "local-leads":
+            result = score_local_leads(data)
+        elif args.command in ("opportunities", "pitch"):
             audit_result = audit(data)
             opps = detect_opportunities(data, audit_result["findings"], args.hiring_notes)
             result = generate_pitch(opps) if args.command == "pitch" else opps
