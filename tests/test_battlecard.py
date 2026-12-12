@@ -44,3 +44,24 @@ class BattlecardTests(unittest.TestCase):
         data["asset_ids"]={"borrower_documents":"private"}
         with self.assertRaises(ValueError):
             build_battlecard(data)
+    def test_consultation_defaults(self):
+        c=build_battlecard(self.data())["tracks"]["website"]["consultation"]
+        self.assertEqual(c["closer"]["C"],"pending")
+        self.assertEqual(c["bamfam"]["status"],"pending")
+    def test_meeting_requires_agreement(self):
+        data=self.data()
+        data["tracks"]["website"]["consultation"]={"bamfam":{"status":"agreed"}}
+        with self.assertRaises(ValueError):
+            build_battlecard(data)
+    def test_meeting_timezone_and_finance_redaction(self):
+        data=self.data()
+        meeting={"status":"agreed","mutual_agreement":True,"scheduled_at":"2027-01-01T10:00:00-08:00","objective":"Review","owner":"Operator"}
+        for track in ("website","financing"):
+            data["tracks"][track]["consultation"]={"closer":{"C":"confirmed"},"bamfam":meeting}
+        tracks=build_battlecard(data)["tracks"]
+        self.assertEqual(tracks["website"]["consultation"]["bamfam"]["objective"],"Review")
+        self.assertEqual(tracks["financing"]["consultation"]["bamfam"],{"status":"agreed"})
+    def test_declined_meeting(self):
+        data=self.data()
+        data["tracks"]["website"]["consultation"]={"bamfam":{"status":"declined"}}
+        self.assertEqual(build_battlecard(data)["tracks"]["website"]["consultation"]["bamfam"],{"status":"declined"})
