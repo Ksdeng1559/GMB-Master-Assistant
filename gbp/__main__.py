@@ -7,17 +7,20 @@ from .metrics import compare
 from .opportunities import detect_opportunities
 from .pitch import generate_pitch
 from .transformation import build_transformation
+from .battlecard import build_battlecard
 
 
 def main():
     parser = argparse.ArgumentParser(description="Offline GBP assistant; no live writes")
-    parser.add_argument("command", choices=["audit", "plan", "metrics", "opportunities", "pitch", "transformation"])
+    parser.add_argument("command", choices=["audit", "plan", "metrics", "opportunities", "pitch", "transformation", "battlecard"])
     parser.add_argument("input", type=Path)
     parser.add_argument("--hiring-notes", default="", help="Free-text hiring signals from Job Bank / Indeed (manual)")
     args = parser.parse_args()
     try:
         data = json.loads(args.input.read_text(encoding="utf-8"))
-        if args.command == "transformation":
+        if args.command == "battlecard":
+            result = build_battlecard(data)
+        elif args.command == "transformation":
             result = build_transformation(data)
         elif args.command in ("opportunities", "pitch"):
             audit_result = audit(data)

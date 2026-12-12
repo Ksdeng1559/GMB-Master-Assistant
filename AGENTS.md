@@ -16,3 +16,14 @@ For authorized commercial discovery, use [website opportunity sourcing](docs/WEB
 
 ## Transformation Factory
 See [track-specific prospect presentations](docs/TRANSFORMATION_FACTORY.md). Run `python -m gbp transformation input.json` for internal review briefs only. Do not reuse legacy pitch claims without verification; finance requires independent trigger and owner-confirmed need, separate from digital audits. No automatic publishing or referrals.
+
+## Sales intelligence battlecards
+See [KSAI-SIE-001](docs/SALES_BATTLECARD.md). Run `python -m gbp battlecard input.json` for an internal-only, versioned Microsite-CAS / Atomic CRM handoff. No live persistence or publication. Keep financing detail restricted and require authorized review before external action.
+
+## Consultative sales standard
+Apply [KSAI-SALES-001](docs/CONSULTATIVE_SALES.md) to battlecard-based sales preparation. Use verified observations, permission-based discovery, limited complimentary assessment and human-approved proposals. Never reuse unsupported legacy pitch claims or send outreach automatically.
+
+Apply the required CLOSER + BAMFAM methodology in [KSAI-SALES-001](CONSULTATIVE_SALES.md) (see docs/CONSULTATIVE_SALES.md). Record per-track consultation states and mutually agreed next meetings; respect declines and isolate financing details. No automatic booking.
+
+## Quick-win-first execution
+For each qualified consultation, propose one bounded, evidence-led intervention or record no fit. Prefer existing approved offers and short time to cleared cash; validate margin, capacity, prerequisites and acceptance criteria. Use CLOSER and BAMFAM without pressure. Keep financing suitability and permissions separate. No unapproved quotes, contact, booking or production. See docs/CONSULTATIVE_SALES.md.
