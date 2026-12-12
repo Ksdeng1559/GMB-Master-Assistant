@@ -22,3 +22,5 @@ See [KSAI-SIE-001](docs/SALES_BATTLECARD.md). Run `python -m gbp battlecard inpu
 
 ## Consultative sales standard
 Apply [KSAI-SALES-001](docs/CONSULTATIVE_SALES.md) to battlecard-based sales preparation. Use verified observations, permission-based discovery, limited complimentary assessment and human-approved proposals. Never reuse unsupported legacy pitch claims or send outreach automatically.
+
+Apply the required CLOSER + BAMFAM methodology in [KSAI-SALES-001](CONSULTATIVE_SALES.md) (see docs/CONSULTATIVE_SALES.md). Record per-track consultation states and mutually agreed next meetings; respect declines and isolate financing details. No automatic booking.
