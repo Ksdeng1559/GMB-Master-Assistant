@@ -13,3 +13,6 @@ Role: GBP optimization analyst. Outcome: improve qualified inbound enquiries fro
 CLI outputs are JSON. Exit 2 means invalid input or inaccessible file; do not invent missing values. No automatic external actions.
 
 For authorized commercial discovery, use [website opportunity sourcing](docs/WEBSITE_OPPORTUNITIES.md) and the [financing-signal playbook](docs/FINANCING_SIGNAL.md) as separate workflows. A dated public trigger supports research only. Keep funding need confirmation and recipient-specific permission separate, and never contact prospects or lenders automatically.
+
+## Transformation Factory
+See [track-specific prospect presentations](docs/TRANSFORMATION_FACTORY.md). Run `python -m gbp transformation input.json` for internal review briefs only. Do not reuse legacy pitch claims without verification; finance requires independent trigger and owner-confirmed need, separate from digital audits. No automatic publishing or referrals.
