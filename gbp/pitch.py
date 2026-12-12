@@ -139,6 +139,7 @@ def generate_pitch(opportunities: dict) -> dict:
             "destination": _DESTINATION_WEBSITE,
             "quick_win": _QUICKWIN_WEBSITE,
             "cta": "Free GBP audit report — see exactly what's missing and what it's costing you.",
+            "route_to": "KlickSmartAI Website Factory — klicksmartai.com",
             "service": wt.get("action", "GBP Optimization"),
             "mrr_cad": wt.get("mrr_cad"),
             "gaps": wt["gaps"],

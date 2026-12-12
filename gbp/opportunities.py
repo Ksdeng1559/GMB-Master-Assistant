@@ -67,7 +67,8 @@ def detect_opportunities(profile: dict, audit_findings: list, hiring_notes: str 
     website_track = {
         "opportunity": bool(website_gaps),
         "gaps": website_gaps,
-        "action": "GBP Rebuild & Optimization" if website_gaps else None,
+        "action": "Website & Local SEO — KlickSmartAI Website Factory",
+        "route_to": "KlickSmartAI Website Factory — klicksmartai.com",
         "mrr_cad": 499 if website_gaps else None,
     }
 
