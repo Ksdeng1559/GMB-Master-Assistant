@@ -13,3 +13,5 @@ Role: GBP optimization analyst. Outcome: improve qualified inbound enquiries fro
 CLI outputs are JSON. Exit 2 means invalid input or inaccessible file; do not invent missing values. No automatic external actions.
 
 For authorized commercial discovery, use [website opportunity sourcing](docs/WEBSITE_OPPORTUNITIES.md) and the [financing-signal playbook](docs/FINANCING_SIGNAL.md) as separate workflows. A dated public trigger supports research only. Keep funding need confirmation and recipient-specific permission separate, and never contact prospects or lenders automatically.
+
+For commercial audit reports, finish with all five ratings using `python -m gbp dossier INPUT --html` (or omit --html for JSON). Follow docs/DOSSIER.md; collect authorized evidence, keep unavailable checks unknown, and review before outreach. OpenSEO is optional and external to this CLI.
