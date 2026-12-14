@@ -1,0 +1,30 @@
+{
+  "businesses": [
+    {
+      "name": "Synthetic Metal Company",
+      "evidence": {
+        "technical_seo": {
+          "destination_access": {
+            "status": "pass",
+            "evidence": "Synthetic successful HTTP response"
+          },
+          "internal_links": {
+            "status": "fail",
+            "evidence": "Synthetic broken datasheet links"
+          }
+        },
+        "aio": {
+          "indexability": {
+            "status": "unknown"
+          }
+        },
+        "gmb_optimization": {
+          "name": {
+            "status": "pass",
+            "evidence": "Synthetic profile snapshot"
+          }
+        }
+      }
+    }
+  ]
+}
