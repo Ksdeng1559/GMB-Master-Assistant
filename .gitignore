@@ -6,3 +6,7 @@ __pycache__/
 client-data/
 reports/
 *.token
+
+# local build/artifact dirs
+.cloudflare/
+.wrangler/

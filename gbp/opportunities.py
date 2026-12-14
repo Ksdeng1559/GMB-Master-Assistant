@@ -74,10 +74,10 @@ def detect_opportunities(profile: dict, audit_findings: list, hiring_notes: str 
 
     # ── Track 1: Financing signal ─────────────────────────────────────────────
     text_to_scan = " ".join([
-        profile.get("description", ""),
-        profile.get("name", ""),
-        " ".join(profile.get("services", [])),
-        hiring_notes,
+        profile.get("description") or "",
+        profile.get("name") or "",
+        " ".join(profile.get("services") or []),
+        hiring_notes or "",
     ]).lower()
 
     financing_signals_found = {}
