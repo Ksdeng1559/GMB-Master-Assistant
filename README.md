@@ -36,3 +36,6 @@ Official references:
 - https://support.google.com/business/answer/3038177
 
 See docs/DATA.md for normalized input and scoring limitations.
+
+## Five-dimension audit dossier
+Run `python -m gbp dossier examples/dossier.json --html > dossier.html` or omit `--html` for CRM-ready JSON. See [dossier scoring and evidence contract](docs/DOSSIER.md). Ratings cover Local SEO, AIO, GEO, technical SEO and GMB optimization.
