@@ -26,3 +26,16 @@ class DossierTests(unittest.TestCase):
         self.assertIn("&lt;Example&gt;",html)
         self.assertIn("GMB optimization",html)
         self.assertIn("noindex",html)
+
+    def test_client_html(self):
+        from gbp.client_report import render_client
+        report = dossier({"businesses":[{"name":"<Example>"}]})
+        html = render_client(report)
+        self.assertIn("&lt;Example&gt;",html)
+        self.assertIn("Pending",html)
+        self.assertIn("noindex",html)
+        self.assertIn("GMB optimization",html)
+    def test_client_html_rejects_batch(self):
+        from gbp.client_report import render_client
+        with self.assertRaises(ValueError):
+            render_client(dossier({"businesses":[{"name":"A"},{"name":"B"}]}))
