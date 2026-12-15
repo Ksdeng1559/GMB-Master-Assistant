@@ -36,3 +36,9 @@ Official references:
 - https://support.google.com/business/answer/3038177
 
 See docs/DATA.md for normalized input and scoring limitations.
+
+## Optional AI Overview website audit
+
+Run `python -m gbp site-audit https://example.org --live` for one authorized URL, or
+`python -m gbp site-audit pages.json --live` for selected service pages. Omit
+`--live` to score supplied evidence offline. See the [scoring rubric and evidence format](docs/SITE_AUDIT.md).
