@@ -1,0 +1,24 @@
+{
+  "name": "Example Plumbing Co.",
+  "link_token": "sample",
+  "sample": true,
+  "area": "Burnaby",
+  "category": "Plumbing",
+  "trade": "plumber",
+  "audit_date": "2026-12-15",
+  "scores": {"gmb": 61, "gmb_grade": "C", "local_seo": 44, "local_seo_grade": "D"},
+  "reviews": {"count": 7, "rating": 4.2},
+  "listing_status": "Active",
+  "category_status": "Set",
+  "business_phone": "604-555-0100",
+  "mock_domain": "example-plumbing.ca",
+  "service_areas": ["Burnaby", "New Westminster", "Coquitlam"],
+  "right_now": "7 reviews and a slow mobile site. Searchers compare three listings and call the one that looks busiest.",
+  "issues": [
+    {"title": "Only 7 Google reviews", "why": "The map pack leans heavily on review volume, and nearby competitors have more.", "severity": "critical"},
+    {"title": "No click-to-call on mobile", "why": "Mobile searchers tap once or leave; a tap-to-call button recovers them.", "severity": "major"},
+    {"title": "One page covers every city", "why": "A page per city you serve gives each local search something specific to match.", "severity": "moderate"}
+  ],
+  "model": {"searches": 1800, "ctr_from": 5, "ctr_to": 9, "call_rate": 25, "calls_low": 10, "calls_high": 24},
+  "package": {"name": "AI GBP Rebuild & Optimization", "includes": "Profile rebuild + review engine, the site above (per-city pages, click-to-call, booking, schema), and ongoing local SEO.", "entry": "Quoted after review"}
+}

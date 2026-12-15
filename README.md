@@ -36,3 +36,6 @@ Official references:
 - https://support.google.com/business/answer/3038177
 
 See docs/DATA.md for normalized input and scoring limitations.
+
+## Free audit site
+`audit-site/` builds the prospect-facing site on Cloudflare Pages (project `klicksmart-gmb-audit`): a free-audit request form, a sample audit, and one private audit page per prospect. See [audit-site/README.md](audit-site/README.md). Real prospect data never goes in this repository.

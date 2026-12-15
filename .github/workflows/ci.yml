@@ -16,3 +16,11 @@ jobs:
       - run: python -m gbp audit examples/profile.json
       - run: python -m gbp plan examples/profile.json
       - run: python -m gbp metrics examples/metrics.json
+      # Free audit site (audit-site/): page safety checks and form handler checks
+      - run: python -m unittest discover -s tests -v
+        working-directory: audit-site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/request.test.mjs
+        working-directory: audit-site

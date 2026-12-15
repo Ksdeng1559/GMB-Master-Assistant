@@ -1,0 +1,5 @@
+# Cloudflare Pages project that serves the audit site.
+# Deploy (only after Dennis says yes):  npx wrangler pages deploy
+name = "klicksmart-gmb-audit"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

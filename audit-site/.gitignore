@@ -1,0 +1,5 @@
+# Built site (rebuild with: python3 -m audit_site.build)
+dist/
+# Real prospect audits are client data: keep them in the private project folder, never here.
+data/*.json
+!data/sample-example-plumbing.json
