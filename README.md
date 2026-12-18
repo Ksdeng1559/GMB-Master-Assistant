@@ -36,3 +36,6 @@ Official references:
 - https://support.google.com/business/answer/3038177
 
 See docs/DATA.md for normalized input and scoring limitations.
+
+## Optional local lead intelligence
+See [OpenSEO local lead playbook](docs/OPENSEO_LOCAL_LEADS.md). Use `python -m gbp local-leads input.json` on authorized normalized evidence only; disabled by default, no live calls or outreach.
