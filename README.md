@@ -18,7 +18,7 @@ Inputs are owner-supplied, authorized snapshots in the documented normalized for
 See AGENTS.md and docs/JTBD.md. Invoke the CLI on a validated, authorized local input; route findings to the client-specific review queue. Never commit real client records or credentials.
 
 ## Website opportunity discovery
-Use the [website opportunity playbook](docs/WEBSITE_OPPORTUNITIES.md) for two prospect sources: Google profiles without a useful website link and profiles already linking to a Lovable or Base44 site. The playbook covers how to verify the gap and choose between a new site, a targeted fix, linking an existing page, or skipping. Discovery runs outside this offline CLI; it does not change audit scoring.
+Use the [website opportunity playbook](docs/WEBSITE_OPPORTUNITIES.md) for three prospect sources: Google profiles without a useful website link, profiles linking to a Lovable or Base44 site, and existing sites with an observable enquiry gap. It also includes a separate screen for owner-confirmed revenue growth intent and capacity. The playbook covers how to verify the gap and choose between a new site, a targeted fix, linking an existing page, or skipping. Discovery runs outside this offline CLI; it does not change audit scoring.
 
 For dated employer postings, see the [Job Bank hiring-signal guide](docs/JOBBANK_HIRING_SIGNALS.md). It is a manual research workflow, not an automated feed.
 
