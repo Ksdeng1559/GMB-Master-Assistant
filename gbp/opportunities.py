@@ -118,10 +118,14 @@ def detect_opportunities(
         "mrr_cad": 499 if website_gaps else None,
     }
 
-    text_to_scan = " ".join([
+    profile_text = " ".join([
         profile.get("description") or "",
         profile.get("name") or "",
         " ".join(profile.get("services") or []),
+    ]).lower()
+    operations_text = " ".join([profile_text, hiring_notes or ""]).lower()
+    marketing_text = " ".join([
+        profile_text,
         hiring_notes or "",
         marketing_notes or "",
     ]).lower()
@@ -129,7 +133,7 @@ def detect_opportunities(
     # Track 1: Financing signal
     financing_signals_found = {}
     for product, keywords in FINANCING_SIGNALS.items():
-        matched = [kw for kw in keywords if kw in text_to_scan]
+        matched = [kw for kw in keywords if kw in operations_text]
         if matched:
             financing_signals_found[product] = matched
 
@@ -149,7 +153,7 @@ def detect_opportunities(
     }
 
     # Track 2: AI automation signal
-    automation_matched = [kw for kw in AUTOMATION_SIGNALS if kw in text_to_scan]
+    automation_matched = [kw for kw in AUTOMATION_SIGNALS if kw in operations_text]
     automation_track = {
         "opportunity": bool(automation_matched),
         "signals": automation_matched,
@@ -164,7 +168,7 @@ def detect_opportunities(
     # Track 3: Meta Ads / UGC / POV video signal
     meta_video_matches = {}
     for category, keywords in META_VIDEO_SIGNALS.items():
-        matched = sorted({kw for kw in keywords if kw in text_to_scan})
+        matched = sorted({kw for kw in keywords if kw in marketing_text})
         if matched:
             meta_video_matches[category] = matched
 
