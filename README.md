@@ -11,6 +11,7 @@ python -m gbp metrics examples/metrics.json
 python -m gbp plan examples/profile.json
 python -m gbp opportunities examples/profile.json --marketing-notes "Hiring a freelance UGC creator for Meta Ads and Reels"
 python -m gbp pitch examples/profile.json --marketing-notes "Seeking contract short-form video production"
+python -m gbp site-age examples/site_age.json
 python -m unittest discover -s tests -v
 ```
 
@@ -21,6 +22,8 @@ See AGENTS.md and docs/JTBD.md. Invoke the CLI on a validated, authorized local 
 
 ## Website opportunity discovery
 Use the [website opportunity playbook](docs/WEBSITE_OPPORTUNITIES.md) for two prospect sources: Google profiles without a useful website link and profiles already linking to a Lovable or Base44 site. The playbook covers how to verify the gap and choose between a new site, a targeted fix, linking an existing page, or skipping. Discovery runs outside this offline CLI; it does not change audit scoring.
+
+For a third source, owned sites that look outdated, save each homepage source and run `python -m gbp site-age` on a list of sites (format in docs/DATA.md). It scores no https, no phone layout tag, a stale copyright year, a low mobile PageSpeed score and legacy markup, and ranks the most outdated first. It reads only the saved files and never fetches a site.
 
 For dated employer postings, see the [Job Bank hiring-signal guide](docs/JOBBANK_HIRING_SIGNALS.md). For Meta Ads, UGC, POV, and short-form creative demand, use the [Meta video hiring-signal guide](docs/META_VIDEO_HIRING_SIGNALS.md). Both are manual evidence workflows, not automated feeds. The offline detector scores operator-supplied notes and always requires original-source verification.
 

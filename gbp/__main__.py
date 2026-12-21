@@ -6,11 +6,12 @@ from .audit import audit, plan
 from .metrics import compare
 from .opportunities import detect_opportunities
 from .pitch import generate_pitch
+from .site_age import check_sites
 
 
 def main():
     parser = argparse.ArgumentParser(description="Offline GBP assistant; no live writes")
-    parser.add_argument("command", choices=["audit", "plan", "metrics", "opportunities", "pitch"])
+    parser.add_argument("command", choices=["audit", "plan", "metrics", "opportunities", "pitch", "site-age"])
     parser.add_argument("input", type=Path)
     parser.add_argument("--hiring-notes", default="", help="Manually supplied hiring evidence from a permitted source")
     parser.add_argument(
@@ -30,6 +31,9 @@ def main():
                 marketing_notes=args.marketing_notes,
             )
             result = generate_pitch(opps) if args.command == "pitch" else opps
+        elif args.command == "site-age":
+            # Saved homepage files are read relative to the input file.
+            result = check_sites(data, base_dir=args.input.resolve().parent)
         else:
             result = {"audit": audit, "plan": plan, "metrics": compare}[args.command](data)
         print(json.dumps(result, indent=2, ensure_ascii=False))
