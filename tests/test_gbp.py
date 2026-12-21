@@ -114,6 +114,27 @@ class SiteAgeTests(unittest.TestCase):
         result = self.check_site(site)
         self.assertEqual((result["score"], result["label"]), (25, "unclear"))
 
+    def test_parking_page_is_parked(self):
+        for url in ("https://example.invalid/lander", "https://forsale.example.invalid/x"):
+            result = self.check_site({"website": url, "checked_on": "2026-12-21"})
+            self.assertEqual(result["label"], "parked")
+
+    def test_fetch_error_is_unreachable(self):
+        site = {"website": "https://a.invalid/", "checked_on": "2026-12-21",
+                "fetch_error": "DNS lookup failed"}
+        result = self.check_site(site)
+        self.assertEqual((result["label"], result["score"]), ("unreachable", None))
+
+    def test_single_stale_copyright_is_some_signs(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "home.html"
+            page.write_text('<meta name="viewport" content="width=device-width"><p>&copy; 2016</p>')
+            site = {"website": "https://a.invalid/", "checked_on": "2026-12-21",
+                    "homepage_html_file": "home.html", "pagespeed_mobile": 80}
+            result = self.check_site(site, Path(tmp))
+        self.assertEqual((result["score"], result["label"]), (20, "some_signs"))
+
     def test_copyright_range_uses_latest_year(self):
         markers = self.scan_html("<p>&copy; 2012 - 2025 Example</p>")
         self.assertEqual(markers["copyright_year"], 2025)

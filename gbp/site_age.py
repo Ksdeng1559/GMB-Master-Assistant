@@ -33,8 +33,8 @@ WEIGHTS = {
 }
 STALE_COPYRIGHT_YEARS = 3   # years behind the check date before it counts
 SLOW_MOBILE_BELOW = 50      # PageSpeed performance score, 0 to 100
-LIKELY_OUTDATED_AT = 60
-SOME_SIGNS_AT = 30
+LIKELY_OUTDATED_AT = 45   # two strong signals, e.g. no https and no viewport
+SOME_SIGNS_AT = 20        # any one strong signal, e.g. a stale copyright
 
 # Generator tags that point to builders or versions long out of support.
 OLD_GENERATORS = re.compile(
@@ -82,6 +82,13 @@ def scan_html(html):
         "legacy_tags": sorted(scan.legacy_tags),
         "copyright_year": max(years) if years else None,
     }
+
+
+def _looks_parked(url):
+    """True when the final address is a registrar parking or for-sale page."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    return host.startswith("forsale.") or parts.path.rstrip("/").lower().endswith("/lander")
 
 
 def _check_date(site):
@@ -132,6 +139,25 @@ def check_site(site, base_dir=Path(".")):
         raise ValueError("website is not a valid URL: " + url) from None
     if scheme not in ("http", "https"):
         raise ValueError("website must start with http:// or https://")
+
+    if _looks_parked(url):
+        # The address (after redirects) is a registrar parking or for-sale
+        # page, so the business effectively has no working site.
+        result.update(label="parked", score=None, signals=[], unknown=[],
+                      next_step="Treat as Source A (no useful website) after a manual look.")
+        return result
+
+    fetch_error = site.get("fetch_error")
+    if fetch_error is not None:
+        # The operator tried to load the site and it failed (for example a
+        # dead domain or a broken certificate). That is the strongest sign
+        # of a neglected site, but it can also be a temporary outage.
+        if not present(fetch_error):
+            raise ValueError("fetch_error must be a non-empty string or null")
+        result.update(label="unreachable", score=None, signals=[], unknown=list(WEIGHTS),
+                      fetch_error=fetch_error,
+                      next_step="Load the site by hand on another day before treating it as down.")
+        return result
 
     html = _load_html(site, base_dir)
     markers = scan_html(html) if html is not None else None
