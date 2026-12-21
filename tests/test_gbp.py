@@ -64,6 +64,7 @@ class MetaVideoSignalTests(unittest.TestCase):
         self.assertIn("meta_ads", track["signals"])
         self.assertIn("ugc_video", track["signals"])
         self.assertIn("outsourcing_intent", track["signals"])
+        self.assertFalse(result["financing_track"]["opportunity"])
 
     def test_profile_without_creative_signal_stays_watch(self):
         result = detect_opportunities(self.profile, self.findings)
