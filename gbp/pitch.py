@@ -181,8 +181,37 @@ def generate_pitch(opportunities: dict) -> dict:
             "signals": at.get("signals"),
         }
 
+    # Meta Ads / UGC / POV video track
+    mt = opportunities.get("meta_video_track", {})
+    if mt.get("opportunity"):
+        pitches["meta_video"] = {
+            "track": "Meta Ads Muse Video (Klick2Client)",
+            "current_hell": (
+                "Your public hiring or campaign evidence suggests the business needs "
+                "more short-form creative, but the required formats, testing cadence, "
+                "and conversion outcome still need to be confirmed."
+            ),
+            "destination": (
+                "A repeatable creative-testing workflow that turns verified customer "
+                "problems, job-site proof, and offers into vertical Meta-ready videos."
+            ),
+            "quick_win": (
+                "Review the current ads and three recurring customer complaints, then "
+                "prepare one PSSO brief and three video concepts for a small paid pilot."
+            ),
+            "cta": (
+                "Would a paid three-video test pack be useful before committing to a "
+                "larger production or in-house workflow?"
+            ),
+            "verification_questions": mt.get("verification_questions", []),
+            "route_to": mt.get("route_to"),
+            "signals": mt.get("signals"),
+            "signal_score": mt.get("score"),
+            "recommended_service": mt.get("recommended_service"),
+        }
+
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "business": opportunities.get("business", ""),
         "audit_score": opportunities.get("audit_score"),
         "priority": opportunities.get("priority", "watch"),
@@ -191,6 +220,7 @@ def generate_pitch(opportunities: dict) -> dict:
         "operator_note": (
             "Review all pitches for accuracy before use. "
             "No outreach, CRM write, or lender contact without owner confirmation. "
-            "Financing details shared with lender only with per-recipient permission."
+            "Financing details shared with lender only with per-recipient permission. "
+            "Verify every Meta/video posting at its original source before using the pitch."
         ),
     }
