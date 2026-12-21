@@ -1,13 +1,14 @@
 # Website opportunity sourcing
 
-Use GMB Master to qualify local businesses for website and intake improvements. Keep discovery separate from the offline audit: this workflow describes what an operator or Hermes checks, not a new scanner, scoring command, or CRM connection.
+Use GMB Master to qualify local businesses for website and intake improvements. Keep discovery separate from the offline audit: this workflow describes what an operator or Hermes checks, not a scanner or CRM connection. Source C has an offline helper, `python -m gbp site-age`, that classifies saved homepage evidence.
 
-## Two sources
+## Three sources
 
 | Source | What to verify | What to propose |
 | --- | --- | --- |
 | **A. Google profile has no useful website link** | Open the Google Business Profile (GBP). Note whether its website button is missing, broken, points to social or a directory, or points to an existing site. Cross-check the trading name, location, and business phone before deciding that no owned site was found. | If a useful owned site already exists, propose linking to the right page. If none is found and the owner wants more of a specific job, propose a simple service page and a clear way to request a quote. |
 | **B. Google profile links to a Lovable or Base44 site** | Confirm the profile's website field links directly to a `.lovable.app` or `.base44.app` site. For a custom domain, record the platform only when independently verified; do not infer it from appearance. Match the business and inspect the public mobile path from the homepage to the next step. A site found elsewhere but not linked from the profile is a secondary match, not a verified source B lead. | Keep the existing site. Propose the smallest demonstrated improvement: a clearer quote path, an estimate request with job details, a better link to existing booking, or a branded domain only if it solves a real problem. |
+| **C. Google profile links to an owned site that looks outdated** | Save the homepage source exactly as served (and, if available, a mobile PageSpeed performance score from your own tools), then run `python -m gbp site-age`. Treat `likely_outdated` as a reason to open the site on a phone, not as proof. Record the check date; a copyright year or missing viewport tag is a hint only. `unclear` means the homepage was not saved. | Propose the smallest refresh that fixes what you saw on the phone: https, a phone-friendly layout, a clear quote path. Offer a new site only when the current one cannot be fixed simply. |
 
 A platform hostname does not establish who built the site, the quality of the site, or the owner's willingness to buy. Reviews are a prioritization signal, not buying intent. Record the date, rating, and review count from the GBP, not from testimonials on the candidate site. As an initial preference, look for at least 4.5 stars and 10 reviews; flag thinner evidence rather than treating the threshold as a score.
 

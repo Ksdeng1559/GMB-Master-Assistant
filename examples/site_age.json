@@ -1,0 +1,23 @@
+{
+  "sites": [
+    {
+      "name": "Example Fencing Ltd",
+      "website": "http://example-fencing.invalid/",
+      "checked_on": "2026-12-21",
+      "homepage_html_file": "site_age/old_home.html",
+      "pagespeed_mobile": 38
+    },
+    {
+      "name": "Example Drain Co",
+      "website": "https://example-drain.invalid/",
+      "checked_on": "2026-12-21",
+      "homepage_html_file": "site_age/current_home.html",
+      "pagespeed_mobile": null
+    },
+    {
+      "name": "Example Handyman",
+      "website": null,
+      "checked_on": "2026-12-21"
+    }
+  ]
+}

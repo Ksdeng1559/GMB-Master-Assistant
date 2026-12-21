@@ -83,3 +83,56 @@ class MetaVideoSignalTests(unittest.TestCase):
         self.assertIn("meta_video", pitch["active_tracks"])
         self.assertIn("PSSO", pitch["pitches"]["meta_video"]["quick_win"])
         self.assertIn("verification_questions", pitch["pitches"]["meta_video"])
+
+
+class SiteAgeTests(unittest.TestCase):
+    """Offline old-website check on synthetic saved homepages."""
+
+    def setUp(self):
+        from gbp.site_age import check_site, check_sites, scan_html
+        self.check_site, self.check_sites, self.scan_html = check_site, check_sites, scan_html
+        self.data = json.loads((ROOT / "examples/site_age.json").read_text())
+        self.base = ROOT / "examples"
+
+    def test_example_ranks_old_site_first(self):
+        result = self.check_sites(self.data, self.base)
+        labels = [(s["name"], s["label"]) for s in result["sites"]]
+        self.assertEqual(labels[0], ("Example Fencing Ltd", "likely_outdated"))
+        self.assertEqual(result["sites"][0]["score"], 100)
+        self.assertEqual(dict(labels)["Example Drain Co"], "looks_current")
+        self.assertEqual(labels[-1], ("Example Handyman", "no_site"))
+
+    def test_unknown_signals_are_unscored(self):
+        site = {"website": "https://a.invalid/", "checked_on": "2026-12-21"}
+        result = self.check_site(site)
+        self.assertEqual(result["score"], 0)
+        self.assertEqual(result["label"], "unclear")
+        self.assertIn("no_viewport", result["unknown"])
+
+    def test_http_only_without_homepage_is_unclear(self):
+        site = {"website": "http://a.invalid/", "checked_on": "2026-12-21"}
+        result = self.check_site(site)
+        self.assertEqual((result["score"], result["label"]), (25, "unclear"))
+
+    def test_copyright_range_uses_latest_year(self):
+        markers = self.scan_html("<p>&copy; 2012 - 2025 Example</p>")
+        self.assertEqual(markers["copyright_year"], 2025)
+
+    def test_plain_copyright_word_is_read(self):
+        markers = self.scan_html("<footer>Copyright 2024</footer>")
+        self.assertEqual(markers["copyright_year"], 2024)
+
+    def test_flash_embed_is_legacy(self):
+        markers = self.scan_html('<embed src="intro.swf">')
+        self.assertEqual(markers["legacy_tags"], ["flash"])
+
+    def test_bad_inputs_raise_value_error(self):
+        with self.assertRaises(ValueError):
+            self.check_site({"website": "https://a.invalid/", "checked_on": "yesterday"})
+        with self.assertRaises(ValueError):
+            self.check_site({"website": "ftp://a.invalid/", "checked_on": "2026-12-21"})
+        with self.assertRaises(ValueError):
+            self.check_site({"website": "https://a.invalid/", "checked_on": "2026-12-21",
+                             "pagespeed_mobile": 140})
+        with self.assertRaises(ValueError):
+            self.check_sites({"sites": "not a list"})
