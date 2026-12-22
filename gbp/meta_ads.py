@@ -1,5 +1,5 @@
 """Offline Meta advertiser evidence classification; never performs network requests."""
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 def advertiser_search(profile, evidence=None):
     name = profile.get("name")
@@ -11,6 +11,25 @@ def advertiser_search(profile, evidence=None):
     result = {"business": name, "search_url": url, "status": "unknown",
               "active_ad_count": None, "route": "verify_advertiser",
               "source": None, "checked_at": None, "page_id": None}
+    # Agent host resolves its connected Hermoso account and executes this plan.
+    # Cost quote is deliberately separate from the billable call.
+    arguments = {"companyName": name.strip(), "country": "CA",
+                 "status": "ACTIVE", "mediaType": "ALL", "limit": 8}
+    website = profile.get("website")
+    if isinstance(website, str) and website.strip():
+        try:
+            domain = urlsplit(website if "://" in website else "https://" + website).hostname
+            if domain:
+                arguments["domain"] = domain
+        except ValueError:
+            pass
+    result["research_plan"] = {
+        "provider": "Hermoso AI", "tool": "search_meta_ads",
+        "quote_arguments": dict(arguments, get_cost=True),
+        "search_arguments": arguments,
+        "requires_host_account": True, "requires_credit_approval": True,
+        "fallback": "manual_meta_ad_library",
+    }
     if evidence is None:
         return result
     if not isinstance(evidence, dict):
