@@ -53,7 +53,9 @@ application form, recruiter email, or applicant messaging channel for a sales
 pitch. A hiring post does not prove the company wants an agency.
 
 Meta Ad Library review must be handled as a separate, provider-compliant research
-step. An empty result does not prove that the company has no ads.
+step. An empty result does not prove that the company has no ads. To score the video
+creatives a verified advertiser is already running, use the
+[video advertising audit](VIDEO_AD_AUDIT.md) instead of this hiring-signal guide.
 
 ## Operator workflow
 

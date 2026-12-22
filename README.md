@@ -11,6 +11,7 @@ python -m gbp metrics examples/metrics.json
 python -m gbp plan examples/profile.json
 python -m gbp opportunities examples/profile.json --marketing-notes "Hiring a freelance UGC creator for Meta Ads and Reels"
 python -m gbp pitch examples/profile.json --marketing-notes "Seeking contract short-form video production"
+python -m gbp video-ads examples/profile.json --video-ads examples/video-ads.example.json
 python -m unittest discover -s tests -v
 ```
 
@@ -43,3 +44,6 @@ See docs/DATA.md for normalized input and scoring limitations.
 For each prospect, use the [active advertiser discovery workflow](docs/META_ADVERTISER_DISCOVERY.md). Run `python -m gbp meta-ads examples/profile.json`, execute the emitted research_plan via connected Hermoso AI search_meta_ads (quote and approve credits first), or use the manual Meta Ad Library fallback; verify identity and active ads, and prioritize confirmed advertisers for story-ad review. Unknown is not inactive; never infer spend or results. Keep evidence private.
 
 Cash-sprint defaults and the host execution contract are in the advertiser discovery guide. The offline CLI never calls MCP itself. Use returned ad samples for creative teardown and route verified prospects to the authorized CRM review queue; no automatic outreach.
+
+## Video advertising audit
+Audit the video creatives a prospect already runs with the [video advertising audit](docs/VIDEO_AD_AUDIT.md). Run `python -m gbp video-ads examples/profile.json --video-ads /private/evidence.json`; the CLI emits the Hermoso `search_meta_ads` request plan (mediaType VIDEO, separate cost quote) and scores an operator-supplied sample on hook, duration, vertical cut, captions, call to action, offer, customer proof and freshness. Identity must be verified before any creative finding. Public creatives never reveal spend, ROAS or conversions, and a sample is not the account.

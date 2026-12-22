@@ -12,7 +12,7 @@ Role: GBP optimization analyst. Outcome: improve qualified inbound enquiries fro
 
 CLI outputs are JSON. Exit 2 means invalid input or inaccessible file; do not invent missing values. No automatic external actions.
 
-For authorized commercial discovery, use [website opportunity sourcing](docs/WEBSITE_OPPORTUNITIES.md), the [financing-signal playbook](docs/FINANCING_SIGNAL.md), and the [Meta video hiring-signal guide](docs/META_VIDEO_HIRING_SIGNALS.md) as separate workflows. A dated public trigger supports research only. Keep funding need confirmation and recipient-specific permission separate, and never contact prospects or lenders automatically.
+For authorized commercial discovery, use [website opportunity sourcing](docs/WEBSITE_OPPORTUNITIES.md), the [financing-signal playbook](docs/FINANCING_SIGNAL.md), and the [Meta video hiring-signal guide](docs/META_VIDEO_HIRING_SIGNALS.md) as separate workflows. A dated public trigger supports research only. Keep funding need confirmation and recipient-specific permission separate, and never contact prospects or lenders automatically. To audit the paid-social video a prospect already runs, use the [video advertising audit](docs/VIDEO_AD_AUDIT.md): verify advertiser identity before any creative finding, quote and approve MCP cost before a billable call, and never infer spend, ROAS or conversions from a public creative.
 
 Meta/video detection is offline classification of operator-supplied evidence. Verify the original source, date, status, business identity, and permitted contact channel. Never use an applicant channel for sales or describe a keyword match as confirmed demand.
 
