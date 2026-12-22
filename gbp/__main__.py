@@ -43,6 +43,8 @@ def main():
         video = json.loads(args.video_ads.read_text(encoding="utf-8")) if args.video_ads else None
         if args.command == "meta-ads":
             result = advertiser_search(data, evidence)
+            if video is not None and _has_name(data):
+                result["video_ad_audit"] = audit_video_ads(data, video)
         elif args.command == "video-ads":
             result = {"research_plan": video_ad_plan(data)}
             if video is not None:

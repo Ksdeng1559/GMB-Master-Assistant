@@ -47,3 +47,5 @@ Cash-sprint defaults and the host execution contract are in the advertiser disco
 
 ## Video advertising audit
 Audit the video creatives a prospect already runs with the [video advertising audit](docs/VIDEO_AD_AUDIT.md). Run `python -m gbp video-ads examples/profile.json --video-ads /private/evidence.json`; the CLI emits the Hermoso `search_meta_ads` request plan (mediaType VIDEO, separate cost quote) and scores an operator-supplied sample on hook, duration, vertical cut, captions, call to action, offer, customer proof and freshness. Identity must be verified before any creative finding. Public creatives never reveal spend, ROAS or conversions, and a sample is not the account.
+
+The audit is part of the advertiser workflow, not a separate errand: `python -m gbp meta-ads examples/profile.json --video-ads /private/evidence.json` returns the advertiser track and the scored `video_ad_audit` from one pull, and the same `--video-ads` flag adds it to `opportunities` and `pitch`.

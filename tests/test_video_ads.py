@@ -208,6 +208,20 @@ class VideoAdCliTests(unittest.TestCase):
         self.assertEqual(payload["video_ad_audit"]["business"], "Example Plumbing (fictional)")
         self.assertEqual(payload["video_ad_audit"]["sample"]["video_ads_observed"], 2)
 
+    def test_meta_ads_command_carries_the_video_audit(self):
+        done = self.run_cli("meta-ads", "examples/profile.json",
+                            "--video-ads", "examples/video-ads.example.json")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        payload = json.loads(done.stdout)
+        self.assertEqual(payload["status"], "unknown")
+        self.assertEqual(payload["video_ad_audit"]["grade"], "thin")
+        self.assertEqual(payload["video_ad_audit"]["route_to"], "creative_refresh_review")
+
+    def test_meta_ads_command_without_samples_stays_advertiser_only(self):
+        done = self.run_cli("meta-ads", "examples/profile.json")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertNotIn("video_ad_audit", json.loads(done.stdout))
+
 
 if __name__ == "__main__":
     unittest.main()
