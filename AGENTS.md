@@ -15,3 +15,6 @@ CLI outputs are JSON. Exit 2 means invalid input or inaccessible file; do not in
 For authorized commercial discovery, use [website opportunity sourcing](docs/WEBSITE_OPPORTUNITIES.md), the [financing-signal playbook](docs/FINANCING_SIGNAL.md), and the [Meta video hiring-signal guide](docs/META_VIDEO_HIRING_SIGNALS.md) as separate workflows. A dated public trigger supports research only. Keep funding need confirmation and recipient-specific permission separate, and never contact prospects or lenders automatically.
 
 Meta/video detection is offline classification of operator-supplied evidence. Verify the original source, date, status, business identity, and permitted contact channel. Never use an applicant channel for sales or describe a keyword match as confirmed demand.
+
+## Active Meta advertiser discovery
+For each prospect, use the [active advertiser discovery workflow](docs/META_ADVERTISER_DISCOVERY.md). Run `python -m gbp meta-ads examples/profile.json`, open the search link using a permitted research tool or operator, verify identity and active ads, and prioritize confirmed advertisers for story-ad review. Unknown is not inactive; never infer spend or results. Keep evidence private.
