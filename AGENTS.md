@@ -15,3 +15,8 @@ CLI outputs are JSON. Exit 2 means invalid input or inaccessible file; do not in
 For authorized commercial discovery, use [website opportunity sourcing](docs/WEBSITE_OPPORTUNITIES.md), the [financing-signal playbook](docs/FINANCING_SIGNAL.md), and the [Meta video hiring-signal guide](docs/META_VIDEO_HIRING_SIGNALS.md) as separate workflows. A dated public trigger supports research only. Keep funding need confirmation and recipient-specific permission separate, and never contact prospects or lenders automatically.
 
 Meta/video detection is offline classification of operator-supplied evidence. Verify the original source, date, status, business identity, and permitted contact channel. Never use an applicant channel for sales or describe a keyword match as confirmed demand.
+
+## Active Meta advertiser discovery
+For each prospect, use the [active advertiser discovery workflow](docs/META_ADVERTISER_DISCOVERY.md). Run `python -m gbp meta-ads examples/profile.json`, execute the emitted research_plan via connected Hermoso AI search_meta_ads (quote and approve credits first), or use the manual Meta Ad Library fallback; verify identity and active ads, and prioritize confirmed advertisers for story-ad review. Unknown is not inactive; never infer spend or results. Keep evidence private.
+
+Cash-sprint defaults and the host execution contract are in the advertiser discovery guide. The offline CLI never calls MCP itself. Use returned ad samples for creative teardown and route verified prospects to the authorized CRM review queue; no automatic outreach.

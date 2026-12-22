@@ -38,3 +38,8 @@ Official references:
 - https://support.google.com/business/answer/3038177
 
 See docs/DATA.md for normalized input and scoring limitations.
+
+## Active Meta advertiser discovery
+For each prospect, use the [active advertiser discovery workflow](docs/META_ADVERTISER_DISCOVERY.md). Run `python -m gbp meta-ads examples/profile.json`, execute the emitted research_plan via connected Hermoso AI search_meta_ads (quote and approve credits first), or use the manual Meta Ad Library fallback; verify identity and active ads, and prioritize confirmed advertisers for story-ad review. Unknown is not inactive; never infer spend or results. Keep evidence private.
+
+Cash-sprint defaults and the host execution contract are in the advertiser discovery guide. The offline CLI never calls MCP itself. Use returned ad samples for creative teardown and route verified prospects to the authorized CRM review queue; no automatic outreach.
