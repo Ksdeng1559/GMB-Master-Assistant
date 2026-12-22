@@ -30,3 +30,14 @@ class MetaAdsTests(unittest.TestCase):
         self.evidence["active_ad_count"] = -1
         with self.assertRaises(ValueError):
             advertiser_search(self.profile, self.evidence)
+
+    def test_mcp_plan(self):
+        self.profile["website"] = "https://example.com/services"
+        plan = advertiser_search(self.profile)["research_plan"]
+        self.assertEqual(plan["tool"], "search_meta_ads")
+        self.assertEqual(plan["search_arguments"]["domain"], "example.com")
+        self.assertEqual(plan["search_arguments"]["status"], "ACTIVE")
+        self.assertEqual(plan["search_arguments"]["country"], "CA")
+        self.assertTrue(plan["quote_arguments"]["get_cost"])
+        self.assertNotIn("get_cost", plan["search_arguments"])
+        self.assertTrue(plan["requires_credit_approval"])
