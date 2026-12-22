@@ -1,0 +1,33 @@
+{
+  "status": "active",
+  "identity_verified": true,
+  "source": "https://www.facebook.com/ads/library/?view_all_page_id=synthetic-example",
+  "checked_at": "2026-12-21T18:00:00-08:00",
+  "page_id": "synthetic-example",
+  "ads": [
+    {
+      "ad_id": "synthetic-1",
+      "format": "live_action",
+      "duration_s": 52,
+      "aspect_ratio": "16:9",
+      "captions": false,
+      "hook_text": "How we replaced a main water line in a 1920s Burnaby home, start to finish",
+      "cta": null,
+      "offer": null,
+      "landing_page": "https://example.com/work",
+      "last_seen": "2026-11-02"
+    },
+    {
+      "ad_id": "synthetic-2",
+      "format": "motion_graphics",
+      "duration_s": 9,
+      "aspect_ratio": "1:1",
+      "captions": true,
+      "hook_text": "Winter pipe checklist",
+      "cta": "Learn more",
+      "offer": null,
+      "landing_page": "https://example.com/checklist",
+      "last_seen": "2026-12-14"
+    }
+  ]
+}
